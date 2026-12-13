@@ -1,0 +1,92 @@
+<?xml version="1.0"?>
+<robot name="robot_variant_8">
+
+  <!-- Colors -->
+  <material name="blue">
+    <color rgba="0.20 0.45 0.80 1"/>
+  </material>
+  <material name="dark_gray">
+    <color rgba="0.18 0.18 0.18 1"/>
+  </material>
+  <material name="light_gray">
+    <color rgba="0.65 0.65 0.65 1"/>
+  </material>
+  <material name="orange">
+    <color rgba="1.0 0.55 0.10 1"/>
+  </material>
+
+  <!-- Chassis -->
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <box size="0.480 0.300 0.120"/>
+      </geometry>
+      <material name="blue"/>
+    </visual>
+  </link>
+
+  <!-- Left wheel -->
+  <link name="left_wheel">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0"/>
+      <geometry>
+        <cylinder radius="0.095" length="0.040"/>
+      </geometry>
+      <material name="dark_gray"/>
+    </visual>
+  </link>
+  <joint name="left_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="left_wheel"/>
+    <origin xyz="-0.120 0.180 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <!-- Right wheel -->
+  <link name="right_wheel">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0"/>
+      <geometry>
+        <cylinder radius="0.095" length="0.040"/>
+      </geometry>
+      <material name="dark_gray"/>
+    </visual>
+  </link>
+  <joint name="right_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="right_wheel"/>
+    <origin xyz="-0.120 -0.180 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <!-- Support roller -->
+  <link name="caster_wheel">
+    <visual>
+      <geometry>
+        <sphere radius="0.045"/>
+      </geometry>
+      <material name="light_gray"/>
+    </visual>
+  </link>
+  <joint name="caster_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="caster_wheel"/>
+    <origin xyz="0.120 0 -0.050" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Sensor: rear left -->
+  <link name="sensor_link">
+    <visual>
+      <geometry>
+        <cylinder radius="0.035" length="0.060"/>
+      </geometry>
+      <material name="orange"/>
+    </visual>
+  </link>
+  <joint name="sensor_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="sensor_link"/>
+    <origin xyz="-0.120 0.075 0.090" rpy="0 0 0"/>
+  </joint>
+
+</robot>
