@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<robot name="my_robot">
+  <material name="body_blue"><color rgba="0.15 0.45 0.85 1"/></material>
+  <material name="wheel_dark"><color rgba="0.16 0.18 0.22 1"/></material>
+  <material name="caster_gray"><color rgba="0.60 0.65 0.70 1"/></material>
+  <material name="sensor_orange"><color rgba="1.0 0.42 0.08 1"/></material>
+
+  <link name="base_link">
+    <visual>
+      <geometry><box size="0.320 0.260 0.080"/></geometry>
+      <material name="body_blue"/>
+    </visual>
+  </link>
+
+  <link name="left_wheel_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="-1.5707963267948966 0 0"/>
+      <geometry><cylinder radius="0.065" length="0.030"/></geometry>
+      <material name="wheel_dark"/>
+    </visual>
+  </link>
+  <joint name="left_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="left_wheel_link"/>
+    <origin xyz="-0.080 0.155 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <link name="right_wheel_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="-1.5707963267948966 0 0"/>
+      <geometry><cylinder radius="0.065" length="0.030"/></geometry>
+      <material name="wheel_dark"/>
+    </visual>
+  </link>
+  <joint name="right_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="right_wheel_link"/>
+    <origin xyz="-0.080 -0.155 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <link name="caster_link">
+    <visual>
+      <geometry><sphere radius="0.030"/></geometry>
+      <material name="caster_gray"/>
+    </visual>
+  </link>
+  <joint name="caster_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="caster_link"/>
+    <origin xyz="0.080 0 -0.035" rpy="0 0 0"/>
+  </joint>
+
+  <link name="sensor_link">
+    <visual>
+      <geometry><cylinder radius="0.030" length="0.050"/></geometry>
+      <material name="sensor_orange"/>
+    </visual>
+  </link>
+  <joint name="sensor_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="sensor_link"/>
+    <origin xyz="0.080 0.065 0.065" rpy="0 0 0"/>
+  </joint>
+</robot>

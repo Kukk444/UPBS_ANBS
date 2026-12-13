@@ -1,0 +1,62 @@
+Panels:
+- Class: rviz_common/Displays
+  Name: Displays
+  Property Tree Widget:
+    Expanded:
+    - /Global Options1
+    - /TF1
+    - /TF1/Tree1
+    - /TF1/Tree1/base_link1
+    Splitter Ratio: 0.55
+Visualization Manager:
+  Class: ''
+  Global Options:
+    Background Color: 40; 45; 50
+    Fixed Frame: base_link
+    Frame Rate: 30
+  Displays:
+  - Class: rviz_default_plugins/Grid
+    Name: Grid
+    Enabled: true
+    Cell Size: 0.1
+    Plane Cell Count: 20
+    Reference Frame: <Fixed Frame>
+    Offset:
+      X: 0
+      Y: 0
+      Z: -0.08
+    Alpha: 0.35
+  - Class: rviz_default_plugins/RobotModel
+    Name: RobotModel
+    Enabled: true
+    Description Source: Topic
+    Description Topic:
+      Value: /robot_description
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Depth: 1
+    Visual Enabled: true
+    Collision Enabled: false
+    Alpha: 1.0
+  - Class: rviz_default_plugins/TF
+    Name: TF
+    Enabled: true
+    Show Names: false
+    Show Axes: true
+    Show Arrows: false
+    Marker Scale: 0.4
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 0.79
+      Pitch: 0.405
+      Yaw: 0.96
+      Focal Point:
+        X: 0
+        Y: 0
+        Z: 0.01
+      Target Frame: <Fixed Frame>
+Window Geometry:
+  Width: 1460
+  Height: 910
